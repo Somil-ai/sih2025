@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CircularLCA - AI-Driven Life Cycle Assessment for Mining & Metallurgy</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background-color: #f4f7f6; /* Light background for overall page */
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            
+            z-index: 1000;
+            padding: 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            height: 60px; /* Fixed header height */
+        }
+
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #2e8b57;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+            font-weight: bold;
+            overflow: hidden;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Navigation in center */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2e8b57;
+        }
+
+        /* Top right header section */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .get-started-btn {
+            background: linear-gradient(135deg, #2e8b57, #20b2aa);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .get-started-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(46, 139, 87, 0.3);
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #2e8b57;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .gif-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            z-index: 1;
+            transform: translateY(0);
+            transition: transform 0.1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2e8b57, #20b2aa);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid #2e8b57;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(46, 139, 87, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background: white;
+            color: #2e8b57;
+            box-shadow: 0 6px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3.5rem;
+            color: #2e8b57;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2e8b57, #20b2aa);
+            border-radius: 2px;
+        }
+
+        /* Features Overview Section */
+        .features-overview {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-highlight {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-highlight:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(46, 139, 87, 0.15);
+        }
+
+        .feature-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2e8b57;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .feature-text {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* Character Section - Made smaller */
+        .character-section {
+            padding: 5rem 2rem;
+            background: white;
+            text-align: center;
+        }
+
+        .character-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .character-image {
+            flex: 1;
+            min-width: 180px;
+            max-width: 250px; /* Made smaller */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .character-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .character-image img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .character-content {
+            flex: 1.5;
+            min-width: 300px;
+            text-align: left;
+        }
+
+        .character-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2e8b57;
+            text-align: center;
+        }
+
+        .character-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Metal Types Section */
+        .metal-types {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #e9ecef, #f8f9fa);
+        }
+
+        .metal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .metal-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .metal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(46, 139, 87, 0.1);
+        }
+
+        .metal-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #2e8b57, #20b2aa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .metal-icon svg {
+            width: 60%;
+            height: 60%;
+        }
+
+        .metal-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .metal-card p {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(46, 139, 87, 0.2);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2e8b57, #20b2aa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .service-features {
+            list-style: none;
+            text-align: left;
+            margin-top: 1.5rem;
+        }
+
+        .service-features li {
+            padding: 0.4rem 0;
+            color: #555;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-features li:before {
+            content: '✓';
+            color: #2e8b57;
+            font-weight: bold;
+            margin-right: 0.8rem;
+            font-size: 1.1em;
+        }
+
+        /* Technology Stack Section */
+        .tech-stack {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #52ba88, #1a9e1a);
+            color: #ffffff;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .tech-category {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tech-category h3 {
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .tech-category h3 svg {
+            margin-right: 10px;
+        }
+
+        .tech-list {
+            list-style: none;
+        }
+
+        .tech-list li {
+            padding: 0.5rem 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 5rem 2rem;
+            background: #f4f7f6;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 2.5rem 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2e8b57;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Use Cases Section */
+        .use-cases {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .use-case {
+            background: #f8f9fa;
+            padding: 2.5rem;
+            border-radius: 15px;
+            border-left: 5px solid #2e8b57;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .use-case:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(46, 139, 87, 0.1);
+        }
+
+        .use-case h3 {
+            color: #2e8b57;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        .use-case p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Simplified Footer */
+        .footer {
+            background: #222;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: #2e8b57;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 1.5rem;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .character-content h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                padding: 1rem 0;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                border-top: 1px solid rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.mobile-open {
+                display: flex;
+            }
+
+            .nav-links li {
+                text-align: center;
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-right {
+                gap: 10px;
+            }
+
+            .header-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .get-started-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding-top: 70px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 80%;
+            }
+
+            .character-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .character-content {
+                text-align: center;
+            }
+
+            .character-image {
+                margin-bottom: 2rem;
+            }
+
+            .character-content h2 {
+                margin-top: 1.5rem;
+            }
+
+            .services-grid, .metal-grid, .features-grid, .tech-grid, .use-case-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .btn-primary, .btn-secondary {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 2.5rem;
+            }
+            .feature-number {
+                font-size: 2rem;
+            }
+            .stat-number {
+                font-size: 3rem;
+            }
+            .service-card h3, .use-case h3, .tech-category h3 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="../images/overview.png" alt="CircularLCA Logo">
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation">&#9776;</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <img class="gif-bg" src="../images/Mine.gif" alt="Mining Background GIF">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>AI-Driven Life Cycle Assessment</h1>
+            <p>Advancing Circularity and Sustainability in Metallurgy and Mining through Intelligent Environmental Impact Analysis</p>
+            <div class="hero-buttons">
+                <a href="signin.html" class="btn-primary">Start Your LCA Journey</a>
+                <a href="#features" class="btn-secondary">Explore Platform</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="features-overview" id="features">
+        <div class="container">
+            <h2 class="section-title">Platform Capabilities</h2>
+            <div class="features-grid">
+                <div class="feature-highlight">
+                    <div class="feature-number">15+</div>
+                    <div class="feature-text">Critical Minerals Supported</div>
+                </div>
+                <div class="feature-highlight">
+                    <div class="feature-number">500+</div>
+                    <div class="feature-text">Processing Routes Database</div>
+                </div>
+                <div class="feature-highlight">
+                    <div class="feature-number">24/7</div>
+                    <div class="feature-text">Real-time Analysis</div>
+                </div>
+                <div class="feature-highlight">
+                    <div class="feature-number">99.2%</div>
+                    <div class="feature-text">Data Accuracy Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Metals Section -->
+    <section class="metal-types">
+        <div class="container">
+            <h2 class="section-title">Supported Critical Minerals & Metals</h2>
+            <div class="metal-grid">
+                <div class="metal-card">
+                    <div class="metal-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <path d="M8 12L16 12M12 8L12 16" stroke="white" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h4>Aluminum</h4>
+                    <p>Bauxite to aluminum processing, recycling pathways</p>
+                </div>
+                <div class="metal-card">
+                    <div class="metal-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle cx="12" cy="12" r="3" fill="white"/>
+                        </svg>
+                    </div>
+                    <h4>Copper</h4>
+                    <p>Primary & secondary copper production routes</p>
+                </div>
+                <div class="metal-card">
+                    <div class="metal-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <polygon points="12,2 15.09,8.26 22,9 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9 8.91,8.26" fill="white"/>
+                        </svg>
+                    </div>
+                    <h4>Lithium</h4>
+                    <p>Battery-grade lithium extraction & processing</p>
+                </div>
+                <div class="metal-card">
+                    <div class="metal-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" fill="white"/>
+                        </svg>
+                    </div>
+                    <h4>Steel</h4>
+                    <p>Iron ore to steel, scrap steel recycling</p>
+                </div>
+                <div class="metal-card">
+                    <div class="metal-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2l3.09 6.26L22 9l-5 4.87 1.18 6.88L12 17.27l-6.18 3.48L7 14.87 2 9l6.91-.74L12 2z"/>
+                        </svg>
+                    </div>
+                    <h4>Rare Earth Elements</h4>
+                    <p>REE extraction, separation, purification</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Character Section -->
+    <section class="character-section">
+        <div class="character-container">
+            <div class="character-image">
+                <img src="../images/character.png" alt="LCA Assistant Character">
+            </div>
+            <div class="character-content">
+                <h2>Our LCA Assistant</h2>
+                <p>Our advanced AI system combines machine learning algorithms with comprehensive metallurgical databases to deliver precise environmental impact assessments. The platform learns from your inputs and continuously improves prediction accuracy.</p>
+                <p>From raw material extraction to end-of-life recycling, our AI assistant provides complete visibility into your metal's environmental footprint while identifying opportunities for circular economy implementation.</p>
+                <p><strong>Key AI Capabilities:</strong> Parameter estimation, missing data interpolation, predictive modeling, circular flow optimization, and automated report generation with actionable sustainability recommendations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Comprehensive LCA Solutions</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5z"/>
+                        </svg>
+                    </div>
+                    <h3>Automated LCA Analysis</h3>
+                    <p>AI-powered comprehensive assessment of environmental impacts across the complete metal lifecycle with intelligent parameter estimation and data validation.</p>
+                    <ul class="service-features">
+                        <li>Cradle-to-grave impact assessment</li>
+                        <li>Real-time carbon footprint calculation</li>
+                        <li>Water usage and pollution analysis</li>
+                        <li>Energy consumption optimization</li>
+                        <li>Waste generation tracking</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z M2 17L12 22L22 17 M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <h3>Circularity Optimization</h3>
+                    <p>Advanced algorithms identify and visualize circular flow opportunities, maximizing resource efficiency and minimizing waste across the value chain.</p>
+                    <ul class="service-features">
+                        <li>Closed-loop system design</li>
+                        <li>Recycling pathway optimization</li>
+                        <li>Material flow analysis</li>
+                        <li>Resource efficiency metrics</li>
+                        <li>End-of-life recovery planning</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 3V21H21V3H3M5 5H19V19H5V5M11 7V9H13V11H11V13H13V15H11V17H13V19H11V17H9V15H7V13H9V11H7V9H9V7H11Z"/>
+                        </svg>
+                    </div>
+                    <h3>Process Comparison</h3>
+                    <p>Compare conventional vs. circular processing pathways with detailed impact analysis, cost-benefit evaluation, and sustainability recommendations.</p>
+                    <ul class="service-features">
+                        <li>Side-by-side route comparison</li>
+                        <li>Environmental impact scoring</li>
+                        <li>Economic feasibility analysis</li>
+                        <li>Technology readiness assessment</li>
+                        <li>Risk-benefit evaluation</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z"/>
+                        </svg>
+                    </div>
+                    <h3>Smart Recommendations</h3>
+                    <p>Data-driven insights and actionable recommendations for reducing environmental impacts, enhancing circular systems, and improving sustainability performance.</p>
+                    <ul class="service-features">
+                        <li>AI-generated improvement suggestions</li>
+                        <li>Benchmark performance analysis</li>
+                        <li>Regulatory compliance guidance</li>
+                        <li>Investment priority ranking</li>
+                        <li>Implementation roadmap creation</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13,9H18.5L13,3.5V9M6,2H14L20,8V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V4C4,2.89 4.89,2 6,2M15,18V16H6V18H15M18,14V12H6V14H18Z"/>
+                        </svg>
+                    </div>
+                    <h3>Comprehensive Reporting</h3>
+                    <p>Generate detailed LCA reports with interactive visualizations, regulatory compliance documentation, and stakeholder communication materials.</p>
+                    <ul class="service-features">
+                        <li>ISO 14040/14044 compliant reports</li>
+                        <li>Interactive dashboard visualization</li>
+                        <li>Executive summary generation</li>
+                        <li>Third-party verification support</li>
+                        <li>Multi-format export options</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,18.5C15.5,18.5 19.31,16.66 21.58,12C19.31,7.34 15.5,5.5 12,5.5C8.5,5.5 4.69,7.34 2.42,12C4.69,16.66 8.5,18.5 12,18.5M12,7C14.5,7 16.58,8.76 17,12C16.58,15.24 14.5,17 12,17C9.5,17 7.42,15.24 7,12C7.42,8.76 9.5,7 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/>
+                        </svg>
+                    </div>
+                    <h3>Impact Visualization</h3>
+                    <p>Advanced data visualization showing environmental and circularity indicators across the full value chain with real-time monitoring capabilities.</p>
+                    <ul class="service-features">
+                        <li>3D process flow diagrams</li>
+                        <li>Real-time impact monitoring</li>
+                        <li>Geospatial analysis mapping</li>
+                        <li>Trend analysis and forecasting</li>
+                        <li>Mobile dashboard access</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="tech-stack" id="technology">
+        <div class="container">
+            <h2 class="section-title">Technology Stack & Infrastructure</h2>
+            <div class="tech-grid">
+                <div class="tech-category">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                            <path d="M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3A7,7 0 0,1 10,7H11V5.73C10.4,5.39 10,4.74 10,4A2,2 0 0,1 12,2Z"/>
+                        </svg>
+                        AI & Machine Learning
+                    </h3>
+                    <ul class="tech-list">
+                        <li>TensorFlow & PyTorch</li>
+                        <li>Predictive Modeling</li>
+                        <li>Neural Networks</li>
+                        <li>Parameter Estimation</li>
+                        <li>Pattern Recognition</li>
+                        <li>Automated Data Processing</li>
+                    </ul>
+                </div>
+                <div class="tech-category">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                            <path d="M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H0V20H24V18H20Z"/>
+                        </svg>
+                        Cloud Infrastructure
+                    </h3>
+                    <ul class="tech-list">
+                        <li>AWS/Azure/GCP</li>
+                        <li>Kubernetes</li>
+                        <li>Docker Containers</li>
+                        <li>Auto-scaling</li>
+                        <li>Load Balancing</li>
+                        <li>High Availability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="use-cases">
+        <div class="container">
+            <h2 class="section-title">Industry Applications & Use Cases</h2>
+            <div class="use-case-grid">
+                <div class="use-case">
+                    <h3>Mining Operations</h3>
+                    <p>Optimize extraction processes, reduce environmental impact, and implement sustainable mining practices with comprehensive LCA analysis from ore to metal.</p>
+                </div>
+                <div class="use-case">
+                    <h3>Metal Processing</h3>
+                    <p>Evaluate different smelting and refining routes, compare energy sources, and identify opportunities for process optimization and waste reduction.</p>
+                </div>
+                <div class="use-case">
+                    <h3>Product Manufacturing</h3>
+                    <p>Assess the environmental impact of metal-based products, optimize material selection, and design for circularity and end-of-life recovery.</p>
+                </div>
+                <div class="use-case">
+                    <h3>Recycling & Recovery</h3>
+                    <p>Evaluate recycling technologies, optimize collection and processing systems, and quantify the environmental benefits of circular material flows.</p>
+                </div>
+                <div class="use-case">
+                    <h3>Supply Chain Optimization</h3>
+                    <p>Analyze transportation impacts, optimize logistics, and assess supplier environmental performance across global metal supply chains.</p>
+                </div>
+                <div class="use-case">
+                    <h3>Regulatory Compliance</h3>
+                    <p>Meet environmental reporting requirements, prepare for carbon pricing mechanisms, and demonstrate compliance with sustainability regulations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-title">Platform Performance Metrics</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">2,500+</div>
+                    <div class="stat-label">Processing Routes Analyzed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95.7%</div>
+                    <div class="stat-label">AI Prediction Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15,000+</div>
+                    <div class="stat-label">Environmental Parameters</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">120+</div>
+                    <div class="stat-label">Global Mining Companies</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">45%</div>
+                    <div class="stat-label">Average Impact Reduction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simplified Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="terms.html">Terms of Service</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="#services">Services</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CircularLCA. All rights reserved. Advancing sustainability in metallurgy and mining.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced header background opacity on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            const scrollPosition = window.scrollY;
+            
+            if (scrollPosition > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Enhanced stats animation
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const stat = entry.target;
+                        const text = stat.textContent;
+                        const isPercentage = text.includes('%');
+                        const hasPlus = text.includes('+');
+                        const targetValue = parseFloat(text);
+                        
+                        let currentValue = 0;
+                        const increment = targetValue / 50;
+                        
+                        const timer = setInterval(() => {
+                            currentValue += increment;
+                            if (currentValue >= targetValue) {
+                                stat.textContent = targetValue + (isPercentage ? '%' : hasPlus ? '+' : '');
+                                clearInterval(timer);
+                            } else {
+                                let displayValue = Math.floor(currentValue);
+                                if (displayValue === 24 && text === '24/7') {
+                                    stat.textContent = '24/7';
+                                    clearInterval(timer);
+                                } else {
+                                    stat.textContent = displayValue + (isPercentage ? '%' : hasPlus ? '+' : '');
+                                }
+                            }
+                        }, 50);
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            stats.forEach(stat => observer.observe(stat));
+        }
+
+        // Enhanced card hover effects
+        function initializeCardEffects() {
+            // Service cards
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 20px 40px rgba(46, 139, 87, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 10px 30px rgba(46, 139, 87, 0.15)';
+                });
+            });
+
+            // Metal cards
+            document.querySelectorAll('.metal-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                    this.style.boxShadow = '0 15px 30px rgba(46, 139, 87, 0.15)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                    this.style.boxShadow = '0 3px 10px rgba(0, 0, 0, 0.1)';
+                });
+            });
+
+            // Feature highlights
+            document.querySelectorAll('.feature-highlight').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 15px 30px rgba(46, 139, 87, 0.1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.08)';
+                });
+            });
+        }
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Initialize all functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            animateStats();
+            initializeCardEffects();
+            
+            // Add loading animation
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease-in-out';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Responsive navigation toggle
+        function toggleMobileNav() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('mobile-open');
+        }
+
+        // Add mobile menu button functionality
+        if (window.innerWidth <= 768) {
+            const nav = document.querySelector('.nav-container');
+            const mobileMenuBtn = document.createElement('button');
+            mobileMenuBtn.innerHTML = '☰';
+            mobileMenuBtn.classList.add('mobile-menu-btn');
+            mobileMenuBtn.onclick = toggleMobileNav;
+            nav.appendChild(mobileMenuBtn);
+        }
+    </script>
+</body>
+</html>

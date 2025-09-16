@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms & Conditions - LCA Platform</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background-color: #fefbf4; /* Soft cream background */
+      color: #1c1c3c; /* Deep navy text */
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      background: #fefbf4;
+      padding: 15px 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      flex: 1;
+      text-align: center;
+      color: #1c1c3c;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #1c1c3c;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.2);
+    }
+
+    /* Content Area */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: #fefbf4;
+    }
+
+    .terms h2 {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #1c1c3c;
+    }
+
+    .terms p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-top: 8px;
+      color: #333;
+    }
+
+    /* Footer */
+    .footer {
+      background: #fefbf4;
+      padding: 15px 20px;
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      bottom: 0;
+      z-index: 1000;
+    }
+
+    .accept-btn {
+      width: 100%;
+      background: #2643ff;
+      color: #fff;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .accept-btn:hover {
+      background: #1d35cc;
+    }
+
+    /* Scrollbar Styling */
+    .content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .content::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 10px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .content {
+        padding: 15px;
+      }
+      .header h1 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <button class="back-btn" onclick="window.history.back()">←</button>
+    <h1>Terms & Conditions</h1>
+  </header>
+
+  <!-- Main Content -->
+  <main class="content">
+    <section class="terms">
+      <h2>1. Introduction</h2>
+      <p>
+        Welcome to our Life Cycle Assessment (LCA) platform. By accessing and using this service,
+        you agree to these terms and conditions designed to ensure accurate reporting, transparency,
+        and sustainable practices. Please read them carefully before proceeding.
+      </p>
+
+      <h2>2. Use of Our Service</h2>
+      <p>
+        You are responsible for using this platform only for lawful purposes. Any attempt to misuse
+        the tools, manipulate datasets, or disrupt platform performance is strictly prohibited.
+        This platform is intended for professional environmental analysis and reporting.
+      </p>
+
+      <h2>3. Data Privacy</h2>
+      <p>
+        We respect your privacy. All data you provide, including environmental impact assessments
+        and material life cycle data, will be handled securely in compliance with global data
+        protection standards. No third-party access will be granted without your consent.
+      </p>
+
+      <h2>4. Reporting Accuracy</h2>
+      <p>
+        You must ensure that all information submitted is correct, verifiable, and supported by
+        reliable sources. Inaccurate reporting may lead to loss of access and possible legal action
+        if it violates environmental reporting standards.
+      </p>
+
+      <h2>5. Environmental Responsibility</h2>
+      <p>
+        We encourage users to implement sustainable solutions and reduce environmental impact
+        wherever possible. Our tools are designed to help companies and individuals track,
+        manage, and reduce their carbon footprint and material waste.
+      </p>
+
+      <h2>6. Sustainability Goals</h2>
+      <p>
+        This platform is part of a global initiative to achieve net-zero emissions. By using our services,
+        you commit to aligning your assessments and reporting with internationally recognized
+        sustainability goals such as the UN Sustainable Development Goals (SDGs).
+      </p>
+
+      <h2>7. User Responsibilities</h2>
+      <p>
+        Users must maintain the confidentiality of their login credentials and avoid sharing access
+        with unauthorized individuals. All activities performed under a user account will be considered
+        the responsibility of that account holder.
+      </p>
+
+      <h2>8. Intellectual Property</h2>
+      <p>
+        All tools, designs, data visualization models, and platform content are protected intellectual
+        property. Copying or distributing these resources without written permission is prohibited.
+      </p>
+
+      <h2>9. Compliance and Updates</h2>
+      <p>
+        These terms may be updated periodically to reflect changes in environmental regulations
+        and best practices in LCA reporting. Users will be notified of significant updates.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <button class="accept-btn" onclick="acceptTerms()">Accept</button>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function acceptTerms() {
+      alert("Thank you for accepting the Terms & Conditions. You can now proceed to the LCA dashboard.");
+      // Redirect to dashboard page (uncomment when ready)
+      // window.location.href = "dashboard.html";
+    }
+  </script>
+</body>
+</html>
